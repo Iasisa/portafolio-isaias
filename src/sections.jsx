@@ -197,6 +197,26 @@ export function Education({ t }) {
           </div>
         </div>
       ))}
+      {t.education.certifications && (
+        <div className="panel">
+          <div className="panel-title amber" style={{ marginBottom: '0.6rem' }}>
+            <span className="dim">#</span> {t.education.certifications.label}
+          </div>
+          {t.education.certifications.items.map((c) => (
+            <div key={c.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.35rem' }}>
+              <div>
+                {c.href ? (
+                  <a className="link" href={c.href} target="_blank" rel="noopener noreferrer">{c.name}</a>
+                ) : (
+                  <span>{c.name}</span>
+                )}
+                <span className="dim" style={{ fontSize: '0.82em', marginLeft: '0.5rem' }}>— {c.issuer}</span>
+              </div>
+              <span className="panel-date" style={{ fontSize: '0.8em' }}>{c.date}</span>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="panel">
         <div className="panel-title amber" style={{ marginBottom: '0.4rem' }}>
           <span className="dim">#</span> {t.education.languages.label}
